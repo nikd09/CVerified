@@ -1,0 +1,108 @@
+# SKILL TIERS — governs how strongly a skill may be phrased in generated output.
+#
+# core        → lead with it; defensible under technical questioning; evidence exists
+# working     → list it plainly; usable but do not claim depth; brush up before interview
+# developing  → mention only if the JD demands it, and only with an honest qualifier
+#               ("basic knowledge", "currently building", "Grundkenntnisse")
+# not_claimed → never appears in any output, regardless of JD keywords
+#
+# The tailoring engine may mirror a JD's exact wording but may NOT promote a skill
+# across tiers to match a posting.
+
+version: 1.0
+reviewed: 2026-08-10
+status: >-
+  IN USE. Reviewed with Nik 2026-08-10. CATIA V5 and Pro/E resolved to `developing`
+  (coursework, no certification); Injection moulding demoted to `not_claimed` and must
+  be deleted from the source CV. One open question remains: Python — tier depends on
+  whether the work is scripting-for-data or software engineering. It stays in `working`
+  with no depth claimed until Nik answers.
+
+core:
+  - name: Abaqus
+    evidence: Custom nonlinear material models, EQYO (M01)
+  - name: ANSYS
+    evidence: Gear-assembly FEA at Beacon (M02); project FEA (M03)
+  - name: SolidWorks
+    evidence: Gearbox components, production drawings, Beacon
+  - name: Structural FEA / nonlinear material modelling
+    evidence: EQYO + Beacon + projects
+  - name: Mechanical materials testing
+    detail: tensile, compression, fatigue, tribology
+    evidence: EQYO test dataset across steel, PTFE, composites
+  - name: Tribology
+    evidence: EQYO testing programme; thesis on plain-bearing selection
+    de: Tribologie / Reibung / Verschleiß
+  - name: Sealing systems / polymers / PTFE
+    evidence: EQYO industrial sealing systems, material selection input
+    de: Dichtsysteme / Kunststoffe
+  - name: SAP ECC / S/4HANA — authorisation & access administration
+    evidence: Cognizant / Cargill (M04, M05)
+    scope_warning: administration only, NOT functional or technical module work
+
+working:
+  - name: Autodesk Inventor
+    evidence: 3D-printed test fixtures, EQYO
+  - name: 3D printing (FDM / SLA)
+    evidence: In-house fixture manufacture, EQYO
+  - name: Python
+    evidence: Listed on CV; thesis RAG agent in progress
+    note: Ask Nik — is this scripting-for-data or software engineering? Tier depends.
+  - name: MATLAB
+    evidence: Listed on CV, data analysis
+  - name: Test rig / fixture design
+    evidence: EQYO
+  - name: Design for manufacture
+    evidence: Beacon shopfloor collaboration
+  - name: Technical reporting / documentation
+    evidence: Structured FEA stress & deformation reports, EQYO
+
+developing:
+  - name: CATIA V5
+    evidence: Bachelor's and Master's coursework (Nik, 2026-08-10). No certification,
+      no employer or project deliverable.
+    phrasing: >-
+      "Basic knowledge" / "Grundkenntnisse", or "university coursework". Never imply
+      professional or production use. List only when the JD names CATIA.
+    de: CATIA V5 — Grundkenntnisse
+  # Named "Creo (Pro/E)", not "Pro/E (Creo)": fact_audit.aliases() splits on "/" to get
+  # alternatives, so a leading "Pro/E" degrades to the alias "pro" and fires on
+  # "profile", "production", "project". The product name must not lead with the slash.
+  - name: Creo (Pro/E)
+    evidence: Bachelor's and Master's coursework (Nik, 2026-08-10). No certification,
+      no employer or project deliverable.
+    phrasing: >-
+      Same as CATIA — "Grundkenntnisse" / coursework only. Never professional use.
+      Note that SolidWorks (core) and Inventor (working) are the CAD tools with real
+      deliverables behind them; lead with those and let Creo/CATIA sit in the tail
+      of the skills list.
+    de: Creo (Pro/E) — Grundkenntnisse
+  - name: RAG / Microsoft Copilot Studio
+    evidence: Master's thesis, started 05/2026 — in progress, not complete
+    phrasing: >-
+      Use "currently developing" — never past tense until the thesis is submitted
+  - name: German language
+    level: A2, working toward B1
+    phrasing: State the level plainly. Never imply B1+ before certification.
+    de: Deutsch A2 (in Weiterbildung)
+
+not_claimed:
+  # Confirmed by Nik 2026-08-10: no moulding experience of any kind.
+  # ACTION: "Injection moulding / Spritzguss" appears in the source CV's skills list and
+  # in the original project instructions. It must be DELETED from the CV. German
+  # employers test this keyword hard in interview, and it cannot be answered.
+  # Do not let it reappear because a JD mentions it.
+  - Injection moulding / Spritzguss
+  - Injection-mould tool design
+  - GD&T certification
+  - CFD (Fluent, CFX, StarCCM+)
+  - Multibody dynamics (Adams, Simpack)
+  - PLM administration (Teamcenter, Windchill, ENOVIA)
+  - Machine learning model training
+  - Zerspanung / machining process planning (hands-on)
+  - Six Sigma / any certified quality methodology
+  - Any DIN/ISO standard not actually worked with
+
+# NOTE: the tracker's Dashboard sheet advises "mention 22% failure risk reduction in
+# every relevant role". Overridden: M02 is ANSYS gear-design evidence and is misplaced
+# in a materials-testing or SAP application. Relevance is decided per JD, not by default.

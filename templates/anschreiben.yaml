@@ -1,0 +1,47 @@
+# Anschreiben / cover letter layout — consumed by scripts/build_letter.py
+#
+# DIN 5008 Form B geometry. The measurements are the standard's, not preferences:
+# German recruiters read a lot of these, and a letter whose address field sits at the
+# wrong height reads as foreign before a word is processed. Form B (Anschriftfeld at
+# 45 mm) is the normal choice for an application letter.
+#
+# Applied to the English letter too. The employer is German, the geometry is
+# language-neutral, and it looks correct on their desk either way.
+
+version: 1.0
+
+page:
+  font: Calibri
+  font_size_pt: 11
+  line_spacing: 1.0
+  margin_left_mm: 25          # DIN 5008: 25 mm
+  margin_right_mm: 20         # DIN 5008 permits less; 20 mm is the practical norm
+  margin_top_mm: 20
+  margin_bottom_mm: 20
+
+din5008:
+  # Distance from the top edge of the page to the first line of the address field.
+  anschriftfeld_top_mm: 45
+  # Blank lines between blocks, per the standard.
+  lines_after_address: 2      # address field -> date
+  lines_after_date: 2         # date -> Betreff (subject)
+  lines_after_subject: 2      # Betreff -> Anrede (salutation)
+  lines_after_salutation: 1
+  lines_before_closing: 1
+  lines_for_signature: 3      # space left for a handwritten signature
+
+# Betreff is set bold and carries NO leading "Betreff:" label -- that has been out of
+# the standard since 2005 and dates a letter immediately.
+subject:
+  bold: true
+  prefix: null
+
+closings:
+  de: Mit freundlichen Grüßen
+  en: Yours sincerely
+
+# Hard limit from CLAUDE.md: three paragraphs, <= 300 words.
+# fit -> three quantified achievements -> call to action.
+constraints:
+  max_words: 300
+  max_body_paragraphs: 3

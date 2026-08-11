@@ -1,0 +1,31 @@
+# The tracker is rebuildable from db/schema.sql, and it holds pipeline state that is
+# not source. Keep the schema in git, not the data.
+db/jobs.db
+db/*.db-journal
+
+__pycache__/
+*.pyc
+.venv/
+
+# Generated documents. They are reproducible from profile/ + the per-application
+# cv-plan.yaml / cover-letter.md (tests/verify.py proves this byte-for-byte), so
+# committing them only creates binary diff noise.
+applications/**/*.docx
+
+# Never commit a photo for the Lebenslauf photo variant.
+applications/**/*.jpg
+applications/**/*.jpeg
+applications/**/*.png
+
+# --- PRIVACY -------------------------------------------------------------------
+# THIS REPOSITORY MUST BE PRIVATE.
+#
+# profile/master.md carries a home address, phone number, e-mail, academic grades and
+# visa situation. Every cv-plan.yaml and cover-letter.md repeats the contact block.
+# That is by design -- the ledger IS the personal data -- so there is nothing sensible
+# to exclude here without gutting the project.
+#
+# If a public copy is ever wanted, do NOT flip this repo to public: git history keeps
+# every past commit. Start a separate repo containing only scripts/, templates/,
+# db/schema.sql and tests/.
+# -------------------------------------------------------------------------------

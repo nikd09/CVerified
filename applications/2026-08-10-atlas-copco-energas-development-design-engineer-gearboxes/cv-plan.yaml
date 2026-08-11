@@ -1,0 +1,143 @@
+# Tailored CV content — Atlas Copco Energas, Development Design Engineer (Gearboxes)
+# Every line traces to profile/. Rendered by scripts/build_cv.py, checked by fact_audit.py.
+#
+# Tailoring decisions for this posting:
+#   - Lead the profile on gearbox design + bearings; those are the two strongest matches.
+#   - EQYO splits into two entries per the ledger's resolved title (master.md §2.1).
+#   - Cognizant stays, minimal: it is not relevant here, but removing it opens a
+#     12-month date gap, and German recruiters read date columns closely.
+#   - Beacon carries the most detail despite being oldest — it is the gearbox evidence.
+#   - API / ATEX / IEC, casting, welding, compressors are NOT claimed anywhere. They are
+#     real gaps (score.json). The cover letter addresses them; the CV does not fake them.
+
+header:
+  name: Nikhil Deshmukh
+  address: Ellerstraße 95, 40227 Düsseldorf
+  phone: "+49 152 5281 0319"
+  email: 05nikhildeshmukh09@gmail.com
+  linkedin: linkedin.com/in/nikhil--deshmukh--
+
+target_title: Development Design Engineer — Gearboxes
+
+sections:
+
+  profile: >-
+    Mechanical engineer with 3 years of combined R&D and mechanical design experience
+    across gearbox design, bearing and tribology, and simulation-driven component
+    calculation. Designed gearbox components and validated complete gear assemblies by
+    FEA for industrial drive applications. Currently completing an M.Sc. in Mechanical
+    Engineering at Hochschule Düsseldorf with a thesis on plain-bearing (Gleitlager)
+    selection.
+
+  experience:
+
+    - title: Master's Thesis Student — R&D
+      org: EQYO — A Saint-Gobain Brand
+      location: Willich, NRW
+      dates: May 2026 – present
+      bullets:
+        - Currently developing an AI agent using RAG and Microsoft Copilot Studio for
+          material and plain-bearing (Gleitlager) selection.
+        - Building the underlying material and tribology dataset that the selection
+          logic queries.
+
+    - title: Working Student — R&D
+      org: EQYO — A Saint-Gobain Brand
+      location: Willich, NRW
+      dates: Apr 2024 – Apr 2026
+      bullets:
+        - Mechanical characterisation — tensile, compression, fatigue and tribology —
+          on steel, PTFE and composite materials; built a structured test dataset
+          reused across multiple R&D projects.
+        - Developed custom nonlinear material models in Abaqus, improving
+          simulation-to-test correlation accuracy by 12% versus the existing baseline.
+        - Generated structured stress and deformation reports from FEA simulations.
+        - Designed and 3D-printed bespoke test fixtures in Autodesk Inventor,
+          shortening prototype turnaround.
+        - Collaborated cross-functionally on component reliability and material
+          selection for industrial sealing systems.
+
+    - title: Programmer Analyst Trainee
+      org: Cognizant Technology Solutions
+      location: Pune, India
+      dates: Oct 2022 – Oct 2023
+      bullets:
+        - SAP ECC / S/4HANA user provisioning and access administration across a global
+          manufacturing landscape; role accuracy across 10+ business units.
+        - Resolved authorisation incidents at a 98% compliance rate against internal
+          security policy.
+
+    - title: Graduate Engineer
+      org: Beacon Gear Transmissions
+      location: Satara, India
+      dates: Jan 2022 – Sept 2022
+      bullets:
+        - Designed and modelled gearbox components in SolidWorks for industrial drive
+          applications; delivered production-ready part drawings and assemblies.
+        - Performed ANSYS FEA on complete gear assemblies and validated strength
+          criteria under operating loads; identified design changes that reduced
+          projected failure risk by 22%.
+        - Worked with manufacturing teams on design-for-manufacture feasibility.
+
+  education:
+
+    - title: M.Sc. Mechanical Engineering
+      org: Hochschule Düsseldorf (UAS)
+      dates: Sept 2023 – expected Oct 2026
+      detail: current grade 2.0
+      bullets:
+        - "Thesis: AI agent for material and plain-bearing selection (in progress)."
+
+    - title: B.E. Mechanical Engineering
+      org: Dr. D.Y. Patil Institute of Engineering, Management & Research, Pune
+      dates: Aug 2019 – May 2022
+      detail: 1.2 (German equivalent)
+
+    - title: Diploma, Mechanical Engineering
+      org: Government Polytechnic Pune
+      dates: Aug 2016 – May 2019
+      detail: 1.6 (German equivalent)
+
+  skills:
+    - "CAD / design: SolidWorks (gearbox components, production drawings), Autodesk
+       Inventor; CATIA V5 and Creo (Pro/E) — basic knowledge from university coursework."
+    - "Simulation / calculation: ANSYS (gear-assembly FEA, strength validation), Abaqus
+       (custom nonlinear material models), structural FEA, simulation-to-test validation."
+    - "Gearboxes and drivetrain: gearbox component design, gear-assembly analysis,
+       shaft and support-structure FEA, design-for-manufacture."
+    - "Bearings and tribology: plain bearings (Gleitlager), friction and wear testing,
+       lubrication, material selection for sealing and bearing applications."
+    - "Materials and testing: tensile, compression, fatigue and tribological testing;
+       steel, PTFE, polymers and composites; test-rig and fixture design."
+    - "Other: technical reporting and design documentation, Python, MATLAB,
+       3D printing (FDM / SLA), SAP ECC / S4HANA access administration."
+
+  projects:
+
+    - title: Domestic Ginger & Turmeric Washer
+      detail: Mechanical Design & Simulation Lead
+      dates: 9 months
+      bullets:
+        - Full 3D assembly and part models; structural FEA in ANSYS on drum, shaft and
+          support frame under dynamic load.
+        - Built the cost model and material-selection strategy; the design achieved a
+          50–60% reduction in manual processing time.
+
+    - title: Automatic Pouch Filling Machine
+      detail: Mechanical Systems & Automation
+      dates: 6 months
+      bullets:
+        - Re-engineered the drive mechanism for hybrid manual–electric operation,
+          removing production shutdowns during power failures.
+        - 3D assemblies, tolerance stacks and revised kinematics.
+
+  publications:
+    - "Deshmukh, N. et al. — Domestic Ginger & Turmeric Washer. JETIR, Vol. 10,
+       Issue 2, 2023. Paper ID JETIR2302350. (first author)"
+    - "Deshmukh, N. et al. — Modification of Automatic Pouch Filling Machine. JETIR,
+       Vol. 10, Issue 2, 2023. Paper ID JETIR2302419. (first author)"
+
+  languages:
+    - "English — C1/C2 (working language)"
+    - "German — A2, currently working toward B1"
+    - "Marathi — native · Hindi — native"

@@ -1,0 +1,485 @@
+# DE <-> EN engineering lexicon for CV tailoring, scoring, and Anschreiben.
+#
+# Purpose: German ATS match literal strings. When a posting says "Werkstoffauswahl",
+# a CV saying "material selection" scores zero on that term. This file maps each
+# concept to the exact German term the posting will use, plus the common variants
+# recruiters write, so the scorer can recognise a match and the tailor can mirror
+version: 1.0
+terms:
+- canonical: tribology
+  de: Tribologie
+  de_variants:
+  - Reibung und Verschleiß
+  - tribologische Prüfung
+  - Tribosystem
+  en: tribology
+  tier: core
+- canonical: friction
+  de: Reibung
+  de_variants:
+  - Reibwert
+  - Reibungskoeffizient
+  - Gleitreibung
+  en: friction
+  tier: core
+- canonical: wear
+  de: Verschleiß
+  de_variants:
+  - Verschleißverhalten
+  - Verschleißprüfung
+  - Abrieb
+  en: wear
+  tier: core
+- canonical: lubrication
+  de: Schmierung
+  de_variants:
+  - Schmierstoff
+  - Schmierfilm
+  - Trockenlauf
+  - wartungsfrei
+  en: lubrication
+  tier: working
+- canonical: plain_bearing
+  de: Gleitlager
+  de_variants:
+  - Gleitlagerwerkstoff
+  - Gleitlagerauslegung
+  - Buchse
+  en: plain bearing
+  tier: core
+  en_variants:
+  - journal bearing
+  - sliding bearing
+  - bearing
+- canonical: sealing_systems
+  de: Dichtsysteme
+  de_variants:
+  - Dichtungstechnik
+  - Dichtungen
+  - Radialwellendichtring
+  - Dichtelement
+  en: sealing systems
+  tier: core
+- canonical: polymer
+  de: Kunststoff
+  de_variants:
+  - Polymer
+  - Kunststofftechnik
+  - Thermoplast
+  - Duroplast
+  - Elastomer
+  en: polymer
+  tier: core
+- canonical: ptfe
+  de: PTFE
+  de_variants:
+  - Polytetrafluorethylen
+  - Teflon
+  en: PTFE
+  tier: core
+- canonical: composite
+  de: Verbundwerkstoff
+  de_variants:
+  - Faserverbundwerkstoff
+  - FVK
+  - Composite
+  en: composite
+  tier: core
+- canonical: material_selection
+  de: Werkstoffauswahl
+  de_variants:
+  - Werkstofftechnik
+  - Werkstoffkunde
+  - Materialauswahl
+  - Werkstoffentwicklung
+  en: material selection
+  tier: core
+  en_variants:
+  - materials selection
+- canonical: material_characterisation
+  de: Werkstoffcharakterisierung
+  de_variants:
+  - Werkstoffprüfung
+  - Materialprüfung
+  - Werkstoffanalytik
+  en: material characterisation
+  tier: core
+- canonical: tensile_test
+  de: Zugversuch
+  de_variants:
+  - Zugprüfung
+  - Zugfestigkeit
+  en: tensile test
+  tier: core
+  en_variants:
+  - tensile
+  - tensile testing
+- canonical: compression_test
+  de: Druckversuch
+  de_variants:
+  - Druckprüfung
+  - Druckfestigkeit
+  en: compression test
+  tier: core
+  en_variants:
+  - compression
+  - compression testing
+- canonical: fatigue
+  de: Ermüdung
+  de_variants:
+  - Dauerfestigkeit
+  - Schwingfestigkeit
+  - Betriebsfestigkeit
+  - Lebensdauer
+  en: fatigue
+  tier: core
+  en_variants:
+  - fatigue testing
+  - fatigue life
+- canonical: test_rig
+  de: Prüfstand
+  de_variants:
+  - Prüfstandsaufbau
+  - Versuchsaufbau
+  - Prüfvorrichtung
+  - Vorrichtungsbau
+  en: test rig / fixture
+  tier: working
+- canonical: fem
+  de: FEM
+  de_variants:
+  - Finite-Elemente-Methode
+  - FE-Simulation
+  - FEM-Berechnung
+  - Berechnung
+  en: FEA / FEM
+  tier: core
+  en_variants:
+  - FEA
+  - finite element analysis
+  - finite element
+- canonical: structural_analysis
+  de: Strukturmechanik
+  de_variants:
+  - Strukturanalyse
+  - Festigkeitsberechnung
+  - Festigkeitsnachweis
+  - Spannungsanalyse
+  en: structural analysis
+  tier: core
+  en_variants:
+  - structural FEA
+  - stress analysis
+  - strength calculation
+- canonical: nonlinear_material_model
+  de: nichtlineares Materialmodell
+  de_variants:
+  - Materialmodellierung
+  - Werkstoffmodell
+  - Hyperelastizität
+  - Viskoelastizität
+  en: nonlinear material model
+  tier: core
+- canonical: simulation_validation
+  de: Simulationsvalidierung
+  de_variants:
+  - Abgleich Simulation und Versuch
+  - Modellvalidierung
+  - Korrelation
+  en: simulation-to-test correlation
+  tier: core
+- canonical: cad
+  de: CAD-Konstruktion
+  de_variants:
+  - 3D-Konstruktion
+  - Konstruktion
+  - Bauteilkonstruktion
+  - Baugruppen
+  en: CAD / mechanical design
+  tier: core
+  en_variants:
+  - 3D CAD
+  - CAD model
+  - mechanical design
+  - 3D model
+- canonical: technical_drawing
+  de: technische Zeichnung
+  de_variants:
+  - Fertigungszeichnung
+  - Zeichnungsableitung
+  - Stückliste
+  en: technical drawing
+  tier: core
+- canonical: gdt
+  de: Form- und Lagetoleranzen
+  de_variants:
+  - Toleranzmanagement
+  - Toleranzkette
+  - Bemaßung
+  - GPS
+  en: GD&T / tolerance stack
+  tier: working
+- canonical: dfm
+  de: fertigungsgerechte Konstruktion
+  de_variants:
+  - Design for Manufacturing
+  - herstellgerechte Auslegung
+  en: design for manufacture
+  tier: working
+- canonical: injection_moulding
+  de: Spritzguss
+  de_variants:
+  - Spritzgießen
+  - Spritzgusswerkzeug
+  - Kunststoffspritzguss
+  en: injection moulding
+  tier: developing
+- canonical: machining
+  de: Zerspanung
+  de_variants:
+  - zerspanende Fertigung
+  - Fräsen
+  - Drehen
+  - spanende Bearbeitung
+  en: machining
+  tier: not_claimed
+- canonical: additive_manufacturing
+  de: additive Fertigung
+  de_variants:
+  - 3D-Druck
+  - Rapid Prototyping
+  - FDM
+  - SLA
+  en: additive manufacturing / 3D printing
+  tier: working
+- canonical: prototyping
+  de: Prototypenbau
+  de_variants:
+  - Musterbau
+  - Funktionsmuster
+  - Erprobung
+  en: prototyping
+  tier: working
+- canonical: doe
+  de: statistische Versuchsplanung
+  de_variants:
+  - DoE
+  - Versuchsplanung
+  en: design of experiments
+  tier: developing
+- canonical: data_analysis
+  de: Datenauswertung
+  de_variants:
+  - Messdatenauswertung
+  - Datenanalyse
+  - Auswertung
+  en: data analysis
+  tier: working
+- canonical: documentation
+  de: Dokumentation
+  de_variants:
+  - Berichtswesen
+  - Prüfbericht
+  - technische Dokumentation
+  en: technical reporting
+  tier: core
+  en_variants:
+  - design records
+  - technical documentation
+- canonical: cross_functional
+  de: interdisziplinäre Zusammenarbeit
+  de_variants:
+  - abteilungsübergreifend
+  - Schnittstellenfunktion
+  en: cross-functional collaboration
+  tier: core
+  en_variants:
+  - design review
+  - project team
+  - other departments
+- canonical: rnd
+  de: Forschung und Entwicklung
+  de_variants:
+  - F&E
+  - Entwicklung
+  - Vorentwicklung
+  - Produktentwicklung
+  en: research and development
+  tier: core
+- canonical: gearbox
+  de: Getriebe
+  de_variants:
+  - Getriebebau
+  - Getriebekonstruktion
+  - Zahnradgetriebe
+  en: gearbox
+  en_variants:
+  - gear box
+  - gearboxes
+  tier: core
+- canonical: gear
+  de: Zahnrad
+  de_variants:
+  - Verzahnung
+  - Zahnradauslegung
+  en: gear
+  en_variants:
+  - gearing
+  - gear assembly
+  tier: core
+- canonical: drivetrain
+  de: Antriebsstrang
+  de_variants:
+  - Antriebstechnik
+  en: drivetrain
+  en_variants:
+  - industrial drive
+  - power transmission
+  tier: core
+- canonical: shaft
+  de: Welle
+  de_variants:
+  - Wellenauslegung
+  - Wellenberechnung
+  en: shaft
+  tier: core
+- canonical: rolling_bearing
+  de: Waelzlager
+  de_variants:
+  - Kugellager
+  - Rollenlager
+  en: rolling bearing
+  en_variants:
+  - roller bearing
+  - ball bearing
+  tier: developing
+- canonical: bearing_calculation
+  de: Lagerberechnung
+  de_variants:
+  - Lagerauslegung
+  - Lebensdauerberechnung
+  en: bearing calculation
+  en_variants:
+  - bearing design
+  - bearing calculations
+  tier: developing
+- canonical: casting
+  de: Guss
+  de_variants:
+  - Gusskonstruktion
+  - Gussgehaeuse
+  - Sandguss
+  en: casting
+  en_variants:
+  - casted
+  - cast housing
+  tier: not_claimed
+- canonical: welded_construction
+  de: Schweisskonstruktion
+  de_variants:
+  - Schweissbaugruppe
+  - Schweissnaht
+  en: welded construction
+  en_variants:
+  - welded
+  - weldment
+  tier: not_claimed
+- canonical: compressor
+  de: Verdichter
+  de_variants:
+  - Turboverdichter
+  - Kompressor
+  en: compressor
+  en_variants:
+  - compressors
+  tier: not_claimed
+- canonical: turbomachinery
+  de: Turbomaschinen
+  de_variants:
+  - Stroemungsmaschinen
+  en: turbomachinery
+  tier: not_claimed
+- canonical: process_gas
+  de: Prozessgas
+  de_variants:
+  - Prozessgasindustrie
+  en: process gas
+  tier: not_claimed
+- canonical: api_standard
+  de: API-Normen
+  de_variants:
+  - API 617
+  - API 614
+  en: API standard
+  en_variants:
+  - API
+  tier: not_claimed
+- canonical: atex
+  de: ATEX
+  de_variants:
+  - Explosionsschutz
+  en: ATEX
+  tier: not_claimed
+- canonical: iec_standard
+  de: IEC-Normen
+  de_variants:
+  - IEC
+  en: IEC standard
+  tier: not_claimed
+- canonical: cost_model
+  de: Kostenmodell
+  de_variants:
+  - Kostenkalkulation
+  - Herstellkosten
+  en: cost model
+  en_variants:
+  - cost modelling
+  - cost effective
+  - costing
+  tier: developing
+- canonical: technical_specification
+  de: Technische Spezifikation
+  de_variants:
+  - Lastenheft
+  - Pflichtenheft
+  en: technical specification
+  en_variants:
+  - specifications
+  tier: not_claimed
+- canonical: vendor_management
+  de: Lieferantenklaerung
+  de_variants:
+  - Lieferantenmanagement
+  - Angebotsbewertung
+  en: vendor clarification
+  en_variants:
+  - vendors
+  - purchasing
+  - quotations
+  - supplier
+  tier: not_claimed
+context_markers:
+- de: unbefristet
+  en: permanent contract
+- de: befristet
+  en: fixed-term
+- de: Werkstudent
+  en: working student
+- de: Abschlussarbeit / Masterand
+  en: thesis student
+- de: Berufseinsteiger
+  en: entry level
+- de: verhandlungssichere Deutschkenntnisse
+  en: business-fluent German required
+  flag: HARD BLOCKER at A2 -- surface prominently
+- de: fließende Deutschkenntnisse
+  en: fluent German required
+  flag: HARD BLOCKER at A2
+- de: gute Deutschkenntnisse
+  en: good German required
+  flag: likely B2 expectation -- flag as risk
+- de: Englisch als Konzernsprache
+  en: English as corporate language
+  flag: POSITIVE -- prioritise
+- de: (m/w/d)
+  en: gender-neutral job title marker

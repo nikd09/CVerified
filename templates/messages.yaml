@@ -1,0 +1,107 @@
+# Message templates — consumed by scripts/build_message.py
+#
+# Short outbound messages around an application: follow-ups, thank-you notes, recruiter
+# replies. Placeholders in {braces} are filled from the application record; any that
+# cannot be filled from the ledger or the DB stop the render rather than being guessed.
+#
+# German drafts are provided for recruiter-facing messages because a short, correct
+# German note reads well even at A2 — but see the `de_warning` on each: sending German
+# invites a German reply. Nik decides, and the CLI warns every time.
+
+version: 1.0
+
+de_warning: >-
+  Sending this in German invites a German reply and possibly a German phone call.
+  At A2 that is a real risk. Send German only if you are willing to answer in German,
+  or if you say plainly in the message that you are still learning.
+
+messages:
+
+  follow_up:
+    label: Follow-up after no response
+    default_days: 14
+    subject_en: "Follow-up — application for {title}"
+    subject_de: "Nachfrage — Bewerbung als {title}"
+    body_en: |
+      Dear {contact},
+
+      I applied for the {title} position on {date_applied} and wanted to follow up
+      briefly. I remain very interested in the role, particularly {hook}.
+
+      If it would help, I am happy to provide any further detail on my background.
+      Could you tell me where the process currently stands?
+
+      Kind regards
+      {name}
+    body_de: |
+      Sehr geehrte/r {contact},
+
+      am {date_applied} habe ich mich auf die Position als {title} beworben und
+      möchte mich kurz nach dem Stand des Verfahrens erkundigen. Die Stelle
+      interessiert mich weiterhin sehr, insbesondere {hook_de}.
+
+      Gerne stelle ich Ihnen weitere Unterlagen zur Verfügung.
+
+      Mit freundlichen Grüßen
+      {name}
+
+  thank_you:
+    label: Thank-you note after an interview
+    default_days: 1
+    subject_en: "Thank you — {title} interview"
+    subject_de: "Vielen Dank — Gespräch {title}"
+    body_en: |
+      Dear {contact},
+
+      Thank you for taking the time to speak with me about the {title} role.
+
+      I found the discussion of {topic} particularly interesting, and it confirmed my
+      interest in the position. {followup_point}
+
+      Please let me know if you need anything further from my side.
+
+      Kind regards
+      {name}
+    body_de: |
+      Sehr geehrte/r {contact},
+
+      vielen Dank für das Gespräch über die Position als {title}.
+
+      Besonders interessant fand ich den Austausch zu {topic}. {followup_point_de}
+
+      Für Rückfragen stehe ich Ihnen gerne zur Verfügung.
+
+      Mit freundlichen Grüßen
+      {name}
+
+  availability:
+    label: Reply about start date and availability
+    subject_en: "Availability — {title}"
+    body_en: |
+      Dear {contact},
+
+      Thank you for coming back to me about the {title} position.
+
+      {availability_line}
+
+      I am happy to discuss how that fits your planning.
+
+      Kind regards
+      {name}
+
+  recruiter_reply:
+    label: Reply to an inbound recruiter approach
+    subject_en: "Re: {title}"
+    body_en: |
+      Dear {contact},
+
+      Thank you for getting in touch about the {title} role.
+
+      {interest_line}
+
+      For context on where I currently stand: {status_line}
+
+      Would it make sense to arrange a short call?
+
+      Kind regards
+      {name}

@@ -1,0 +1,155 @@
+# Parsed requirements — Atlas Copco Energas, Development Design Engineer (Gearboxes)
+# Produced by jd-intake, 2026-08-10. Consumed by scripts/score.py.
+#
+# kind:         must | nice   (must = posting states it, or the job cannot be done without it)
+# category:     tool | method | domain | soft | language | education | standard
+# matched:      1 met | 0 gap | null undetermined
+# evidence_ref: metric id (M01…) or master.md section. Required whenever matched: 1.
+
+application:
+  company: Atlas Copco Energas GmbH
+  title: Development Design Engineer (m/f/d) — Gearboxes
+  title_de: null
+  location: Cologne, NRW, Germany
+  jd_language: en
+  source: LinkedIn
+  work_model: hybrid
+  contract: permanent (NRW metalworkers' pay scale)
+
+# Context markers hit from lexicon/de-en-engineering.yaml
+context_markers:
+  - marker: "(m/f/d)"
+    note: gender-neutral job title marker
+  - marker: "English-language posting at a Swedish-owned group"
+    flag: POSITIVE — no German-language requirement stated anywhere in the posting
+  - marker: "permanent contract"
+    note: >-
+      Not a Werkstudent or thesis role. See master.md §8.2 — M.Sc. is not awarded
+      until 10/2026. This is the main structural risk on this application.
+
+requirements:
+
+  # --- stated requirements ("To succeed, you will need") ---
+
+  - text: Bachelor or Master Degree in mechanical engineering
+    kind: must
+    category: education
+    matched: 1
+    evidence_ref: master.md §3
+    note: B.E. Mechanical complete (2022); M.Sc. Mechanical in progress, expected 10/2026.
+
+  - text: Experience in design activities using 3D CAD software
+    kind: must
+    category: tool
+    matched: 1
+    evidence_ref: skill-tiers core (SolidWorks); master.md §2.3
+    note: SolidWorks gearbox components and production drawings at Beacon. Direct hit.
+
+  - text: Familiar with international standards for turbomachinery (API, ATEX, IEC)
+    kind: must
+    category: standard
+    matched: 0
+    evidence_ref: null
+    note: >-
+      GAP. skill-tiers not_claimed forbids any DIN/ISO standard not actually worked with;
+      the same rule applies to API/ATEX/IEC. Do not claim familiarity. The posting says
+      "familiar with", not "expert in" — this is the softest of the hard requirements.
+
+  - text: Capable of creative, outside-the-box thinking, willing to pursue new ideas
+    kind: must
+    category: soft
+    matched: 1
+    evidence_ref: master.md §2.1
+    note: Bespoke 3D-printed test fixtures; thesis applying RAG to material selection.
+
+  - text: Good team player, willing to cooperate with other departments
+    kind: must
+    category: soft
+    matched: 1
+    evidence_ref: master.md §2.1
+    note: Cross-functional work on component reliability and material selection at EQYO.
+
+  - text: Willing to constantly develop professionally and adapt to changing situations
+    kind: must
+    category: soft
+    matched: 1
+    evidence_ref: master.md §3
+    note: Career move India → Germany; M.Sc. alongside work; German in progress.
+
+  - text: Experience in order handling of compressors used in process gas industries
+    kind: nice
+    category: domain
+    matched: 0
+    evidence_ref: null
+    note: >-
+      GAP, and the posting itself marks it "is an advantage". No compressor or process-gas
+      exposure anywhere in the ledger.
+
+  # --- role tasks (the actual work; fit depends on these as much as the stated list) ---
+
+  - text: Prepare gearbox concepts and cost-effective designs (welded and casted)
+    kind: must
+    category: domain
+    matched: 1
+    evidence_ref: master.md §2.3
+    note: >-
+      Designed and modelled gearbox components in SolidWorks for industrial drive
+      applications at Beacon; production-ready drawings and assemblies. Strongest single
+      match in the posting. Casting/welding-specific design intent is not evidenced —
+      the gearbox domain is, the manufacturing-route specialism is not.
+
+  - text: Prepare bearing design concepts and bearing calculations
+    kind: must
+    category: domain
+    matched: 1
+    evidence_ref: master.md §2.1; skill-tiers core (Tribology)
+    note: >-
+      Master's thesis is plain-bearing (Gleitlager) selection; tribology is a core tier
+      backed by the EQYO testing programme. Phrase the thesis as in-progress.
+
+  - text: Prepare CAD models of compressor core units, subsystems or components
+    kind: must
+    category: tool
+    matched: 1
+    evidence_ref: skill-tiers core (SolidWorks); working (Inventor)
+    note: CAD capability matched. The compressor domain is not — see the nice-to-have gap.
+
+  - text: Perform detailed engineering calculations related to systems or components
+    kind: must
+    category: method
+    matched: 1
+    evidence_ref: M02; skill-tiers core (Structural FEA)
+    note: >-
+      ANSYS FEA on complete gear assemblies at Beacon, validated against strength criteria
+      under operating loads. M02 is gear-specific and lands squarely on this role.
+
+  - text: Prepare technical specifications, lead vendor clarifications, assist purchasing
+    kind: must
+    category: soft
+    matched: 0
+    evidence_ref: null
+    note: GAP. No vendor-facing, procurement, or specification-ownership evidence.
+
+  - text: Develop detailed cost models for complete gearbox/bearings
+    kind: must
+    category: method
+    matched: 0
+    evidence_ref: null
+    note: >-
+      Partial at best. master.md §5 records a cost model and material-selection strategy
+      for the Ginger & Turmeric Washer — an academic project, not industrial gearbox
+      costing. Scored as a gap; mention only as transferable, never as equivalent.
+
+  - text: Attend design reviews and project team meetings
+    kind: must
+    category: soft
+    matched: 1
+    evidence_ref: master.md §2.1
+    note: Cross-functional collaboration at EQYO; DFM reviews with manufacturing at Beacon.
+
+  - text: Maintain accurate and well-organized design records
+    kind: must
+    category: method
+    matched: 1
+    evidence_ref: skill-tiers working (Technical reporting / documentation)
+    note: Structured FEA stress and deformation reports at EQYO; structured test dataset.

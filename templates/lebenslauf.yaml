@@ -1,0 +1,59 @@
+# Lebenslauf / CV layout spec — consumed by scripts/build_cv.py
+#
+# ATS-parseability is the whole design brief. Every rule below exists because a parser
+# breaks on the alternative:
+#   - single column, no tables, no text boxes, no sidebars, no graphics, no icons
+#   - contact details in the document BODY, never in a header/footer (parsers skip those)
+#   - one of a small set of standard headings, so the section classifier recognises them
+#   - a common font, so glyphs map to real characters
+#   - right-aligned dates via a tab stop, not a two-column table
+#
+# Nothing here is decorative. Do not add a "modern" two-column variant.
+
+version: 1.0
+
+page:
+  margin_cm: 2.0
+  font: Calibri            # Arial is the equally safe alternative
+  font_size_pt: 10.5
+  name_size_pt: 20
+  heading_size_pt: 12
+  line_spacing: 1.0
+
+# Section order. German convention; the English CV keeps the same order.
+section_order: [profile, experience, education, skills, projects, publications, languages]
+
+# Standard headings only. CLAUDE.md forbids creative alternatives — a parser matches on
+# these exact strings to classify the block that follows.
+headings:
+  de:
+    profile:      Profil
+    experience:   Berufserfahrung
+    education:    Ausbildung
+    skills:       Kenntnisse
+    projects:     Projekte
+    publications: Publikationen
+    languages:    Sprachen
+  en:
+    profile:      Profile
+    experience:   Professional Experience
+    education:    Education
+    skills:       Skills
+    projects:     Projects
+    publications: Publications
+    languages:    Languages
+
+photo:
+  # Per-application choice, per CLAUDE.md. Default off.
+  #
+  # An inline image is ignored by a parser rather than fatal, so a photo does not break
+  # ATS on its own — but it adds nothing machine-readable and carries AGG
+  # (anti-discrimination) exposure. Large international employers increasingly prefer
+  # none. Recommend no_photo unless a specific employer expects one.
+  default_variant: no_photo
+  width_cm: 3.0
+
+# Fields German convention excludes from a Lebenslauf. build_cv.py refuses to emit these
+# even if a plan file supplies them (master.md §1 records the same exclusion).
+forbidden_fields: [date_of_birth, geburtsdatum, nationality, staatsangehoerigkeit,
+                   marital_status, familienstand, visa_status, place_of_birth, geburtsort]

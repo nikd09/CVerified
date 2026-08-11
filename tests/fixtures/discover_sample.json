@@ -1,0 +1,33 @@
+{
+  "maxErgebnisse": 4,
+  "stellenangebote": [
+    {
+      "refnr": "10000-1201234567-S",
+      "titel": "Konstruktionsingenieur (m/w/d) Getriebeentwicklung",
+      "arbeitgeber": "Muster Antriebstechnik GmbH",
+      "arbeitsort": { "ort": "Köln", "region": "Nordrhein-Westfalen", "plz": "50667" },
+      "aktuelleVeroeffentlichungsdatum": "2026-08-04T00:00:00.000Z"
+    },
+    {
+      "refnr": "10000-1207654321-S",
+      "titel": "Berechnungsingenieur FEM (m/w/d)",
+      "arbeitgeber": "Beispiel Maschinenbau AG",
+      "arbeitsort": { "ort": "Düsseldorf", "region": "Nordrhein-Westfalen" },
+      "aktuelleVeroeffentlichungsdatum": "2026-08-07T00:00:00.000Z"
+    },
+    {
+      "refnr": "10000-1209999999-S",
+      "titel": "Entwicklungsingenieur Gleitlager (m/w/d)",
+      "arbeitgeber": "Testfirma Tribologie GmbH",
+      "arbeitsort": { "ort": "Wuppertal", "region": "Nordrhein-Westfalen" },
+      "aktuelleVeroeffentlichungsdatum": "2026-08-09T00:00:00.000Z"
+    },
+    {
+      "refnr": null,
+      "titel": "",
+      "arbeitgeber": "Broken Record Ltd",
+      "arbeitsort": {},
+      "aktuelleVeroeffentlichungsdatum": null
+    }
+  ]
+}

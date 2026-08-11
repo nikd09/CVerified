@@ -1,0 +1,90 @@
+{
+  "company": "Atlas Copco Energas GmbH",
+  "title": "Development Design Engineer (m/f/d) — Gearboxes",
+  "phase": "before",
+  "run_at": "2026-08-09T23:48:45+00:00",
+  "axes": {
+    "must_have_cov": 0.786,
+    "nice_have_cov": 0.0,
+    "keyword_match": 0.353,
+    "title_match": 1.0
+  },
+  "weights": {
+    "must_have_cov": 0.45,
+    "keyword_match": 0.25,
+    "title_match": 0.15,
+    "nice_have_cov": 0.15
+  },
+  "keyword_confidence": "ok",
+  "total": 0.592,
+  "total_pct": 59.2,
+  "must_haves": {
+    "met": 11,
+    "of": 14,
+    "gaps": [
+      "Familiar with international standards for turbomachinery (API, ATEX, IEC)",
+      "Prepare technical specifications, lead vendor clarifications, assist purchasing",
+      "Develop detailed cost models for complete gearbox/bearings"
+    ]
+  },
+  "nice_haves": {
+    "met": 0,
+    "of": 1,
+    "gaps": [
+      "Experience in order handling of compressors used in process gas industries"
+    ]
+  },
+  "keywords": {
+    "in_posting": [
+      "plain_bearing",
+      "cad",
+      "documentation",
+      "cross_functional",
+      "gearbox",
+      "bearing_calculation",
+      "casting",
+      "welded_construction",
+      "compressor",
+      "turbomachinery",
+      "process_gas",
+      "api_standard",
+      "atex",
+      "iec_standard",
+      "cost_model",
+      "technical_specification",
+      "vendor_management"
+    ],
+    "held": [
+      "plain_bearing",
+      "cad",
+      "documentation",
+      "cross_functional",
+      "gearbox",
+      "cost_model"
+    ],
+    "missing": [
+      "bearing_calculation",
+      "casting",
+      "welded_construction",
+      "compressor",
+      "turbomachinery",
+      "process_gas",
+      "api_standard",
+      "atex",
+      "iec_standard",
+      "technical_specification",
+      "vendor_management"
+    ],
+    "forbidden_by_tier": [
+      "casting"
+    ]
+  },
+  "title_tokens": {
+    "evidenced": [
+      "development",
+      "design",
+      "gearboxes"
+    ],
+    "unevidenced": []
+  }
+}

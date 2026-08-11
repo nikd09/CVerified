@@ -1,0 +1,126 @@
+# METRICS LEDGER — every number allowed to appear in generated output.
+# The fact-auditor blocks any numeric claim in a draft that is not matched here.
+# status: confirmed | unverified | blocked
+
+version: 1.0
+owner: Nikhil Deshmukh
+reviewed: 2026-08-10
+
+metrics:
+
+  - id: M01
+    value: "12%"
+    claim: "Improved simulation-to-test correlation accuracy by 12% versus the existing baseline."
+    context: Custom nonlinear material models developed in Abaqus.
+    source: EQYO (Saint-Gobain), Apr 2024 – present
+    tools: [Abaqus]
+    status: confirmed
+    use_for: [FEA, CAE, simulation, materials modelling, R&D]
+    caveat: >
+      Be ready to state what the baseline model was and how correlation was measured
+      (which test, which error norm). An interviewer in a CAE team will ask.
+
+  - id: M02
+    value: "22%"
+    claim: "Identified design changes that reduced projected failure risk by 22%."
+    context: ANSYS FEA on complete gear assemblies under operating loads.
+    source: Beacon Gear Transmissions, Jan 2022 – Sept 2022
+    tools: [ANSYS]
+    status: confirmed
+    use_for: [FEA, mechanical design, gearboxes, drivetrain, product design]
+    caveat: >
+      "Projected" is load-bearing — this is a simulated, not field-measured, reduction.
+      Never drop the word. State the failure criterion used (e.g. safety factor,
+      fatigue life) if asked.
+
+  - id: M03
+    value: "50–60%"
+    claim: "Design achieved a 50–60% reduction in manual processing time."
+    context: Domestic Ginger & Turmeric Washer, structural FEA validated in ANSYS.
+    source: Academic project, 9 months, published JETIR Vol. 10 Issue 2 (2023)
+    tools: [ANSYS, SolidWorks]
+    status: confirmed
+    use_for: [product development, design for manufacture, process improvement]
+    caveat: >
+      Academic/prototype context, not an industrial deployment. Label it as a project,
+      never as a workplace result.
+
+  - id: M04
+    value: "98%"
+    claim: "Resolved authorisation incidents at a 98% compliance rate against internal security policy."
+    context: SAP ECC / S/4HANA access management for Cargill.
+    source: Cognizant Technology Solutions, Oct 2022 – Oct 2023
+    tools: [SAP ECC, SAP S/4HANA]
+    status: confirmed
+    use_for: [SAP, IT process, compliance, audit]
+    caveat: Not engineering evidence. Use only when the JD names SAP or process compliance.
+
+  - id: M05
+    value: "10+"
+    claim: "Ensured role accuracy across 10+ business units."
+    context: Global manufacturing landscape, Cargill.
+    source: Cognizant Technology Solutions
+    status: confirmed
+    use_for: [SAP, scale, stakeholder breadth]
+
+  - id: M06
+    value: "2"
+    claim: "Two peer-reviewed publications (JETIR, 2023)."
+    source: JETIR Vol. 10, Issue 2 (2023)
+    status: confirmed
+    use_for: [R&D, research institutes, academic-adjacent roles]
+
+  - id: M07
+    value: "2.0"
+    claim: "M.Sc. Mechanical Engineering, current grade 2.0."
+    source: Hochschule Düsseldorf (UAS), in progress, expected 10/2026
+    status: confirmed
+    use_for: [education section, Lebenslauf]
+    caveat: >
+      A genuine German grade — safe to publish. Label it "current" / "Zwischennote"
+      until the degree is awarded in 10/2026. Never present it as a final Abschlussnote.
+
+  - id: M08
+    value: "B.E. 1.2 / Diploma 1.6"
+    claim: "Indian qualifications expressed as German-equivalent grades."
+    source: Nik's own confirmation, 2026-08-10 ("grades are correct")
+    status: confirmed
+    use_for: [education section, Lebenslauf]
+    provenance: >
+      Owner-asserted. No anabin / uni-assist / Bavarian-formula document has been
+      sighted by the system. This is recorded as fact on Nik's authority, which is the
+      correct basis for the ledger — but the provenance is his assertion, not a
+      conversion certificate. Do not upgrade this note to "officially certified".
+    caveat: >
+      Publish as "1.2 (German equivalent)" / "1.6 (German equivalent)" — the qualifier
+      stays. Attach the original transcripts to applications, as German employers
+      expect Zeugnisse anyway; the numbers are then self-evidently backed.
+      Recommended before interviews: pull the free anabin printout, so the conversion
+      basis can be produced on the spot if HR asks. Not a blocker for applying.
+
+  - id: M09
+    value: "3 years"
+    claim: "3 years of combined R&D and mechanical design experience."
+    context: EQYO (Apr 2024 – present) + Beacon Gear Transmissions (Jan – Sept 2022).
+    source: Employment history, §2
+    status: confirmed
+    use_for: [profile summary, cover letter opening]
+    caveat: >
+      "Combined R&D and mechanical design" is load-bearing — Cognizant is excluded from
+      this total. Never "3+", never "3 years of R&D". Replaces the old CV's
+      "3+ years of hands-on R&D experience", which does not survive a recruiter probing it.
+
+# Numbers explicitly NOT permitted — no source exists.
+# Confirmed with Nik 2026-08-09: he holds no figures for any of these. They stay blocked
+# permanently unless a real measurement appears. The underlying work may still be
+# described qualitatively — see master.md §7 for the exact permitted wording.
+blocked_claims:
+  - "reduced prototype lead time by X%"
+  - "cut design iteration cycles by X%"
+  - "reduced access grant time by X%"
+  - "sub-threshold manufacturing cost of €X"   # dropped entirely; no target cost exists
+  - any years-of-experience figure above 3
+  - the phrase "3+ years" in any form          # use M09 wording verbatim
+  - a German-equivalent grade stated as officially certified   # see M08 provenance
+  - any German level above A2
+  - any DOI for the JETIR papers               # JETIR issues paper IDs, not DOIs

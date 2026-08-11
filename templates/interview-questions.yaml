@@ -1,0 +1,176 @@
+# Interview question bank — consumed by scripts/interview_prep.py
+#
+# German engineering market. Questions are selected per application by `when:` rules,
+# then merged with the two GENERATED sets the script derives from the ledger:
+#   - one question per must-have gap in requirements.yaml (they will probe these)
+#   - one per metric used, built from its `caveat:` in metrics.yaml
+#
+# `material:` points at ledger evidence. It is never a scripted answer — a rehearsed
+# paragraph sounds rehearsed. It is what Nik is allowed to draw on.
+
+version: 1.0
+
+questions:
+
+  # ---------- German-market HR, asked in almost every process ----------
+
+  - id: HR01
+    de: Warum möchten Sie in Deutschland arbeiten?
+    en: Why do you want to work in Germany?
+    category: hr
+    when: always
+    material: master.md §3 (M.Sc. at Hochschule Düsseldorf), §2.1 (2+ years at EQYO in NRW)
+    trap: >-
+      Do not answer with visa or salary logic. Answer with the engineering: he is already
+      inside the German industrial system, studying and working in it.
+
+  - id: HR02
+    de: Wie sind Ihre Gehaltsvorstellungen?
+    en: What are your salary expectations?
+    category: hr
+    when: always
+    material: The posting itself — the contract follows a published collective pay scale.
+    trap: >-
+      Never invent a figure, and never give a number before checking the actual tariff
+      table for the relevant Entgeltgruppe. Where a collective agreement applies, the
+      honest and strong answer is that he expects the tariff band for the role and is
+      happy to align with their grading. Look the table up BEFORE the call.
+
+  - id: HR03
+    de: Wann könnten Sie anfangen?
+    en: When could you start?
+    category: hr
+    when: always
+    material: master.md §2.1 — thesis runs 05/2026 to 10/2026.
+    trap: >-
+      Give one clear date, not a range with conditions. If an earlier part-time start is
+      acceptable to him, offer it once, plainly.
+
+  - id: HR04
+    de: Benötigen Sie eine Arbeitserlaubnis?
+    en: Do you require a work permit?
+    category: hr
+    when: always
+    material: master.md §8.4 — non-EU national, post-study work permit route.
+    trap: >-
+      This is a factual, one-line answer, delivered without apology and without a
+      volunteered explanation of immigration law. Prepare the single sentence and stop
+      talking. Hesitation here reads as a problem where none exists.
+
+  - id: HR05
+    de: Wie gut ist Ihr Deutsch?
+    en: How good is your German?
+    category: language
+    when: always
+    material: master.md §6 — A2, working toward B1.
+    trap: >-
+      State the level plainly and give the trajectory. DO NOT CLAIM B1 or B2 before
+      certification. If the interview switches to German to test it, say honestly that
+      he can manage simple exchanges and would rather continue in English than pretend.
+
+  - id: HR06
+    de: Warum haben Sie Ihre Stelle bei Cognizant verlassen?
+    en: Why did you move on from Cognizant?
+    category: hr
+    when: always
+    material: master.md §2.2 — SAP access administration, not engineering work.
+    trap: >-
+      Do not disparage the role. The honest line is that it was IT access administration
+      rather than engineering, and he moved to get back to mechanical work.
+
+  # ---------- structural risks specific to this profile ----------
+
+  - id: RISK01
+    de: Ihr Master ist noch nicht abgeschlossen. Wie stellen Sie sich das vor?
+    en: Your Master's is not finished. How would that work?
+    category: risk
+    when: degree_incomplete
+    material: master.md §3, §8.2 — M.Sc. expected 10/2026.
+    trap: >-
+      The strongest framing is concrete: submission date, what remains, and that the
+      thesis is being done inside an industrial R&D department, not purely at university.
+
+  - id: RISK02
+    de: Sie haben bisher nur bei einem deutschen Arbeitgeber gearbeitet.
+    en: You have worked for only one German employer so far.
+    category: risk
+    when: always
+    material: master.md §8.3 — mitigate with breadth of methods, not employers.
+    trap: >-
+      Answer with method breadth — FEA, testing, design, data — across three employers
+      in two countries, rather than defending the single German employer.
+
+  # ---------- technical, selected by domain present in the posting ----------
+
+  - id: TECH01
+    de: Wie gehen Sie bei der Auslegung eines Getriebes vor?
+    en: Walk me through how you approach a gearbox design.
+    category: technical
+    when: "domain:gearbox"
+    material: master.md §2.3 — SolidWorks gearbox components, production drawings, DFM.
+    trap: Give the real sequence he followed at Beacon, not a textbook process.
+
+  - id: TECH02
+    de: Welche Lastfälle und Sicherheitskriterien haben Sie in der FEM angesetzt?
+    en: Which load cases and safety criteria did you apply in your FEA?
+    category: technical
+    when: "domain:fem"
+    material: M02 — ANSYS FEA on complete gear assemblies, strength criteria under load.
+    trap: >-
+      This is the question that tests whether the 22% is real. Know the failure criterion
+      and the load case. See the metric-defence section below.
+
+  - id: TECH03
+    de: Wie wählen Sie einen Gleitlagerwerkstoff aus?
+    en: How do you select a plain-bearing material?
+    category: technical
+    when: "domain:plain_bearing"
+    material: >-
+      Master's thesis on plain-bearing (Gleitlager) selection; skill-tiers core
+      (Tribology); EQYO tribological testing on steel, PTFE and composites.
+    trap: >-
+      Strongest question in the set for this profile. Speak from the thesis method —
+      pv limits, friction and wear behaviour, lubrication regime, counterface.
+
+  - id: TECH04
+    de: Wie validieren Sie ein Simulationsmodell gegen den Versuch?
+    en: How do you validate a simulation model against test?
+    category: technical
+    when: "domain:fem"
+    material: M01 — nonlinear material models in Abaqus, simulation-to-test correlation.
+    trap: Name the error measure and the test it was correlated against.
+
+  - id: TECH05
+    de: Wie kalkulieren Sie die Herstellkosten einer Baugruppe?
+    en: How would you build a cost model for an assembly?
+    category: technical
+    when: "domain:cost_model"
+    material: master.md §5 — cost model and material-selection strategy (academic project).
+    trap: >-
+      Weak area. Label the cost model as project work, never as industrial gearbox
+      costing. Better to describe the method and say he has not done it at production
+      scale than to imply he has.
+
+  # ---------- reverse questions ----------
+
+  - id: ASK01
+    en: How is the gearbox development team split between concept, calculation and detailing?
+    category: reverse
+    when: "domain:gearbox"
+
+  - id: ASK02
+    en: Which standards would I be working to day to day, and how does the team get people up to speed on them?
+    category: reverse
+    when: gap_standards
+    note: Turns the standards gap into evidence of intent to close it.
+
+  - id: ASK03
+    en: What does the first six months look like for someone joining this team?
+    category: reverse
+    when: always
+
+  - id: ASK04
+    en: Is the working language of the team English, German, or mixed?
+    category: reverse
+    when: always
+    note: Also tells him how hard the German trajectory needs to be pushed.
