@@ -31,6 +31,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 BANK = ROOT / "templates" / "interview-questions.yaml"
 DB = ROOT / "db" / "jobs.db"
@@ -180,21 +183,23 @@ def main():
     print(f"  {len(gap_reqs)} gap probe(s), {len(used)} metric defence(s), "
           f"{len(picked)} bank question(s)")
 
-    if args.commit and DB.exists():
-        con = sqlite3.connect(DB)
-        row = con.execute("SELECT id FROM application ORDER BY id DESC LIMIT 1").fetchone()
-        if row:
-            con.execute(
-                """INSERT INTO document (application_id, kind, language, path,
-                                         created_at, audit_passed)
-                   VALUES (?,?,?,?,?,?)""",
-                (row[0], "other", "en", str(out.relative_to(ROOT)),
-                 datetime.now().strftime("%Y-%m-%d"), None))
-            con.commit()
-            print(f"  logged in db/jobs.db:document (application {row[0]})")
-        con.close()
+    # Audit the prep sheet too. It is not sent to an employer, but it is what Nik
+    # rehearses from — an unbacked number here becomes an unbacked number said aloud.
+    passed, violations = common.audit(out)
+    print(f"  fact-audit: {'PASS' if passed else 'FAIL'}")
+    for v in violations:
+        print(f"    x {v}")
+
+    if args.commit:
+        aid = common.latest_application_id()
+        if aid is not None:
+            common.log_document(aid, "other", "en", "interview_prep",
+                                out.relative_to(ROOT), passed)
+            print(f"  logged in db/jobs.db:document (application {aid}, "
+                  f"audit_passed={int(passed)})")
     print()
+    return 0 if passed else 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)

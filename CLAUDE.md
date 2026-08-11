@@ -30,7 +30,8 @@ profile/       master.md, metrics.yaml, skill-tiers.yaml   -- the fact ledger
 lexicon/       DE<->EN engineering terminology
 db/            schema.sql, jobs.db (SQLite tracker)
 scripts/       fact_audit.py, score.py, build_cv.py, build_letter.py,
-               interview_prep.py, build_message.py, discover.py, analytics.py
+               interview_prep.py, build_message.py, discover.py, analytics.py,
+               track.py, common.py (PDF export, page limits, audit verdicts)
 templates/     layout + content specs (YAML, not DOCX): lebenslauf.yaml,
                anschreiben.yaml, interview-questions.yaml, messages.yaml
 applications/  one folder per application: <yyyy-mm-dd>-<company>-<role-slug>/

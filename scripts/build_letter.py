@@ -23,6 +23,9 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Mm, Pt
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "templates" / "anschreiben.yaml"
 DB = ROOT / "db" / "jobs.db"
@@ -118,6 +121,8 @@ def main():
     ap.add_argument("app_dir")
     ap.add_argument("--lang", choices=["en", "de"], default="en")
     ap.add_argument("--commit", action="store_true")
+    ap.add_argument("--no-pdf", action="store_true",
+                    help="skip PDF export (German employers expect PDF — default is on)")
     args = ap.parse_args()
 
     app_dir = Path(args.app_dir).resolve()
@@ -145,21 +150,23 @@ def main():
           f"{spec['din5008']['anschriftfeld_top_mm']} mm, margins "
           f"{spec['page']['margin_left_mm']}/{spec['page']['margin_right_mm']} mm")
 
-    if args.commit and DB.exists():
-        con = sqlite3.connect(DB)
-        row = con.execute("SELECT id FROM application ORDER BY id DESC LIMIT 1").fetchone()
-        if row:
-            con.execute(
-                """INSERT INTO document (application_id, kind, language, variant,
-                                         path, created_at, audit_passed)
-                   VALUES (?,?,?,?,?,?,?)""",
-                (row[0], "cover_letter", args.lang, None,
-                 str(out.relative_to(ROOT)), datetime.now().strftime("%Y-%m-%d"), None))
-            con.commit()
-            print(f"  logged in db/jobs.db:document (application {row[0]})")
-        con.close()
+    lines, ok, pdf, passed = common.emit(out, "cover_letter", want_pdf=not args.no_pdf)
+    for ln in lines:
+        print(ln)
+
+    if args.commit:
+        aid = common.latest_application_id()
+        if aid is not None:
+            common.log_document(aid, "cover_letter", args.lang, None,
+                                out.relative_to(ROOT), passed)
+            if pdf:
+                common.log_document(aid, "cover_letter", args.lang, "pdf",
+                                    pdf.relative_to(ROOT), passed)
+            print(f"  logged in db/jobs.db:document (application {aid}, "
+                  f"audit_passed={int(passed)})")
     print()
+    return 0 if ok else 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)

@@ -6,7 +6,7 @@ and application tracking for the German engineering market.
 ## Setup
 
 ```bash
-pip install pyyaml python-docx
+pip install pyyaml python-docx docx2pdf pypdf
 python -c "import sqlite3;c=sqlite3.connect('db/jobs.db');c.executescript(open('db/schema.sql',encoding='utf-8').read())"
 python scripts/fact_audit.py tests/fixtures/good.md   # expect PASS
 python scripts/fact_audit.py tests/fixtures/bad.md    # expect FAIL, 9 issues
@@ -27,6 +27,9 @@ Open the folder in Claude Code. `CLAUDE.md` carries the operating rules;
       (EN/DE, photo + no-photo, self-verifying ATS check)
 - [x] 2.3 Cover letters — `scripts/build_letter.py` + `templates/anschreiben.yaml`
       (DIN 5008 Form B, EN + DE, 3-paragraph / 300-word limits enforced)
+- [x] 2.7 Output quality — PDF export via Word, 2-page Lebenslauf / 1-page Anschreiben
+      guards, text-layer check, `scripts/track.py` stage + event logging,
+      audit verdicts recorded on every document
 - [ ] 2.4 Dashboard (FastAPI + HTMX, localhost:8420)
 - [x] 2.5 Interview prep + message generator — `scripts/interview_prep.py`,
       `scripts/build_message.py` (+ question bank, DE/EN message templates)

@@ -194,6 +194,62 @@ def guardrails(repo: Path, tmp: Path):
     check("discovery: malformed record skipped", "1 unusable" in p.stdout)
 
 
+def output_quality(repo: Path):
+    """German-market output requirements: PDF, page limits, recorded audit verdicts."""
+    print("\n[3] OUTPUT QUALITY — PDF, page limits, audit verdicts, stage tracking\n")
+    app = repo / APP
+
+    cv_pdf, letter_pdf = app / "cv.pdf", app / "cover-letter.pdf"
+    check("CV exported to PDF (German employers expect PDF)", cv_pdf.exists())
+    check("cover letter exported to PDF", letter_pdf.exists())
+
+    sys.path.insert(0, str(repo / "scripts"))
+    import importlib
+    spec = importlib.util.spec_from_file_location("cm", repo / "scripts" / "common.py")
+    cm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cm)
+
+    if cv_pdf.exists():
+        ok, pages, limit = cm.check_pages(cv_pdf, "cv")
+        check(f"Lebenslauf within {limit} pages", ok, f"{pages} pages")
+        check("CV PDF has an extractable text layer", cm.extractable(cv_pdf))
+    if letter_pdf.exists():
+        ok, pages, limit = cm.check_pages(letter_pdf, "cover_letter")
+        check(f"Anschreiben within {limit} page", ok, f"{pages} pages")
+
+    con = sqlite3.connect(repo / "db" / "jobs.db")
+    rows = con.execute("SELECT kind, path, audit_passed FROM document").fetchall()
+    check("document rows record an audit verdict (not NULL)",
+          bool(rows) and all(r[2] is not None for r in rows),
+          f"{sum(1 for r in rows if r[2] is None)} NULL of {len(rows)}")
+
+    # Rebuilding must replace a document row, not add another.
+    before = con.execute("SELECT COUNT(*) FROM document").fetchone()[0]
+    con.close()
+    run(repo, "scripts/build_cv.py", APP, "--lang", "en", "--commit", "--no-pdf")
+    con = sqlite3.connect(repo / "db" / "jobs.db")
+    after = con.execute("SELECT COUNT(*) FROM document").fetchone()[0]
+    con.close()
+    check("rebuilding a document does not duplicate its row", after <= before,
+          f"{before} -> {after}")
+
+    # Stage tracking writes both state and history.
+    p, _ = run(repo, "scripts/track.py", "1", "--stage", "applied")
+    con = sqlite3.connect(repo / "db" / "jobs.db")
+    st = con.execute("SELECT stage, date_applied FROM application WHERE id=1").fetchone()
+    ev = con.execute("SELECT COUNT(*) FROM event WHERE kind='stage_change'").fetchone()[0]
+    con.close()
+    check("track.py moves the stage", st and st[0] == "applied", str(st))
+    check("track.py logs a stage_change event", ev >= 1, f"{ev} events")
+    check("track.py backfills date_applied", bool(st and st[1]))
+
+    p, _ = run(repo, "scripts/track.py", "1", "--stage", "phone_screen")
+    con = sqlite3.connect(repo / "db" / "jobs.db")
+    r = con.execute("SELECT response_received FROM application WHERE id=1").fetchone()
+    con.close()
+    check("reaching phone_screen implies a reply was received", r and r[0] == 1)
+
+
 def main():
     print("=" * 72)
     print("  jobsys whole-system verification")
@@ -201,6 +257,7 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         repo = reproducibility(tmp)
+        output_quality(repo)
         guardrails(repo, tmp)
 
     print("\n" + "=" * 72)
